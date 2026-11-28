@@ -36,10 +36,10 @@ jobs:
       - name: Save image
         run: |
           docker builder prune -af >/dev/null || true
-          docker save cal-diy:v6.2.0 | zstd -T0 -10 > /mnt/cal-diy.tar.zst && ls -lh /mnt/cal-diy.tar.zst
+          docker save cal-diy:v6.2.0 | zstd -T0 -10 > cal-diy.tar.zst && ls -lh cal-diy.tar.zst
       - uses: actions/upload-artifact@v4
         with:
           name: cal-diy-image
-          path: /mnt/cal-diy.tar.zst
+          path: cal-diy.tar.zst
           compression-level: 0
           retention-days: 3
